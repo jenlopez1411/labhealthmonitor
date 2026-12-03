@@ -1,0 +1,19 @@
+# Example configuration. Use fake hostnames only.
+thresholds:
+  disk_percent_max: 90
+  cpu_percent_max: 85
+  memory_percent_max: 90
+
+hosts:
+  - name: lab-server-01
+    address: 127.0.0.1
+    checks: [ping, disk, cpu, memory]
+  - name: license-server-sim
+    address: 127.0.0.1
+    checks: [ping, port]
+    port: 27000
+
+alerts:
+  cooldown_minutes: 30
+  teams_webhook_url: ""   # leave blank to disable
+  email_to: ""            # leave blank to disable
